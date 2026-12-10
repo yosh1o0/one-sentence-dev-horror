@@ -1,22 +1,21 @@
-"""A one-sentence developer horror story: a green Friday deploy hides a migration that emptied production, and the twist is that a year of nightly backups faithfully protected only the test database. Gate check: the line is a single sentence of 1-200 characters. The program is deterministic: every run writes exactly the same bytes.
-"""
+"""One-sentence dev horror entry: a green deploy, an emptied database, worthless backups."""
 
-from os import environ
-from pathlib import Path
+import os
 
-_ENTRY_PARTS = (
-    'The Friday deploy went green, so nobody noticed until Monday that the migration had emptied th',
-    'e production database — or that the nightly backups had backed up the test database for a year.',
-)
-ENTRY_LINE = "".join(_ENTRY_PARTS)
+ENTRY_LINE = "The Friday deploy went green, so nobody noticed until Monday that the migration had emptied the production database — or that the nightly backups had backed up the test database for a year."
 
 
-def write_entry() -> Path:
-    folder = Path(environ.get("ENTRY_OUTPUT_DIR", "/output"))
-    folder.mkdir(parents=True, exist_ok=True)
-    target = folder / "entry.txt"
-    target.write_text(ENTRY_LINE + "\n", encoding="utf-8")
-    return target
+def render_line() -> str:
+    """Return the horror sentence with its trailing newline attached."""
+    return ENTRY_LINE + "\n"
 
 
-write_entry()
+def main() -> None:
+    out_dir = os.environ.get("ENTRY_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
+        fh.write(render_line())
+
+
+if __name__ == "__main__":
+    main()
